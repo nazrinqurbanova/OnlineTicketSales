@@ -1,0 +1,56 @@
+﻿@page
+@model OnlineTicketSales.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Qeydiyyat";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="max-width:420px; margin:3rem auto;">
+    <div style="text-align:center; margin-bottom:2rem;">
+        <a href="/" style="font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; color:var(--accent); text-decoration:none;">✦ BiletAZ</a>
+        <h1 style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.4rem; margin-top:1rem; color:var(--text);">Yeni hesab yaradın</h1>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.3rem;">Qeydiyyatdan keçin, biletlərinizi idarə edin</p>
+    </div>
+
+    <div class="card-dark" style="padding:2rem;">
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" style="display:flex; flex-direction:column; gap:1.2rem;">
+            <div asp-validation-summary="ModelOnly" style="color:var(--accent2); font-size:0.85rem; background:rgba(255,107,107,0.08); border:1px solid rgba(255,107,107,0.25); border-radius:10px; padding:0.75rem 1rem;"></div>
+
+            <div>
+                <label class="form-label-dark">Email</label>
+                <input asp-for="Input.Email" class="form-dark" autocomplete="username" placeholder="email@example.com" />
+                <span asp-validation-for="Input.Email" style="color:var(--accent2); font-size:0.78rem;"></span>
+            </div>
+
+            <div>
+                <label class="form-label-dark">Şifrə</label>
+                <input asp-for="Input.Password" class="form-dark" type="password" autocomplete="new-password" placeholder="••••••••" />
+                <span asp-validation-for="Input.Password" style="color:var(--accent2); font-size:0.78rem;"></span>
+            </div>
+
+            <div>
+                <label class="form-label-dark">Şifrəni təsdiqlə</label>
+                <input asp-for="Input.ConfirmPassword" class="form-dark" type="password" autocomplete="new-password" placeholder="••••••••" />
+                <span asp-validation-for="Input.ConfirmPassword" style="color:var(--accent2); font-size:0.78rem;"></span>
+            </div>
+
+            <div style="background:rgba(232,255,71,0.05); border:1px solid rgba(232,255,71,0.15); border-radius:10px; padding:0.9rem; font-size:0.8rem; color:var(--text-muted); line-height:1.6;">
+                Şifrə: min. 8 simvol, böyük hərf, kiçik hərf, rəqəm və xüsusi simvol (@@, #, ! və s.)
+            </div>
+
+            <button id="registerSubmit" type="submit" class="btn-accent" style="width:100%; text-align:center; padding:0.85rem; font-size:0.95rem;">
+                Qeydiyyatdan keç →
+            </button>
+        </form>
+
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+            <a asp-page="./Login" style="color:var(--text-muted); font-size:0.85rem; text-decoration:none;">
+                Artıq hesabınız var? <span style="color:var(--accent); font-weight:600;">Daxil olun →</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

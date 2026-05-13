@@ -1,0 +1,42 @@
+﻿@model OnlineTicketSales.Models.Event
+@{
+    ViewData["Title"] = "Bilet Al";
+}
+
+<div style="max-width:500px; margin:0 auto;">
+    <a href="/Event" class="btn-ghost" style="margin-bottom:1.5rem; display:inline-block;">← Geri</a>
+
+    <div class="card-dark" style="padding:2rem;">
+        <h2 style="font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; margin-bottom:1.5rem;">🎟️ Bilet Təsdiqi</h2>
+
+        <h3 style="font-weight:600; margin-bottom:1rem;">@Model.Title</h3>
+
+        <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
+            <div style="display:flex; justify-content:space-between; padding:0.75rem 1rem; background:var(--surface2); border-radius:10px;">
+                <span style="color:var(--text-muted); font-size:0.88rem;">📅 Tarix</span>
+                <span style="font-size:0.88rem;">@Model.Date.ToString("dd MMMM yyyy, HH:mm")</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:0.75rem 1rem; background:var(--surface2); border-radius:10px;">
+                <span style="color:var(--text-muted); font-size:0.88rem;">📍 Yer</span>
+                <span style="font-size:0.88rem;">@Model.Location</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:0.75rem 1rem; background:var(--surface2); border-radius:10px;">
+                <span style="color:var(--text-muted); font-size:0.88rem;">🪑 Qalan yer</span>
+                <span style="font-size:0.88rem;">@Model.AvailableSeats</span>
+            </div>
+        </div>
+
+        <div style="background:rgba(232,255,71,0.06); border:1px solid rgba(232,255,71,0.25); border-radius:12px; padding:1.2rem; display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <span style="color:var(--text-muted);">Ödəniləcək məbləğ</span>
+            <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; color:var(--accent)">@Model.Price AZN</span>
+        </div>
+
+        <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:1.2rem; text-align:center;">Ödəniş simulyasiyasıdır. Bilet dərhal alınacaq.</p>
+
+        <form asp-action="BuyConfirm" method="post" style="display:flex; flex-direction:column; gap:0.75rem;">
+            <input type="hidden" name="eventId" value="@Model.Id" />
+            <button type="submit" class="btn-accent" style="width:100%; text-align:center; padding:0.9rem; font-size:1rem;">✅ Təsdiqlə və Al</button>
+        </form>
+        <a href="/Event" class="btn-ghost" style="width:100%; text-align:center; padding:0.7rem; margin-top:0.5rem;">İmtina et</a>
+    </div>
+</div>

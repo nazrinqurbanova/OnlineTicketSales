@@ -1,0 +1,71 @@
+﻿@model IEnumerable<OnlineTicketSales.Models.Event>
+@{
+    ViewData["Title"] = "Eventlər";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:gap;">
+    <div>
+        <h1 class="page-title">Bütün Eventlər</h1>
+        <p class="page-subtitle">@Model.Count() tədbir tapıldı</p>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a href="/Event/Create" class="btn-accent">+ Yeni Event</a>
+    }
+</div>
+
+<form method="get" style="margin-bottom:2rem;">
+    <div style="display:flex; gap:0.75rem;">
+        <input type="text" name="search" class="form-dark" placeholder="Event axtar..."
+               value="@Context.Request.Query["search"]" style="max-width:400px;" />
+        <button type="submit" class="btn-ghost">Axtar</button>
+    </div>
+</form>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:1.2rem;">
+    @foreach (var evnt in Model)
+    {
+        <div class="card-dark" style="padding:1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.78rem; color:var(--text-muted); background:var(--surface2); padding:0.25rem 0.7rem; border-radius:6px;">
+                    @evnt.Date.ToString("dd MMM yyyy, HH:mm")
+                </span>
+                @if (evnt.AvailableSeats > 0)
+                {
+                    <span class="badge-accent">@evnt.AvailableSeats yer</span>
+                }
+                else
+                {
+                    <span class="badge-danger">Sold Out</span>
+                }
+            </div>
+
+            <h3 style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem;">@evnt.Title</h3>
+
+            @if (!string.IsNullOrEmpty(evnt.Description))
+            {
+                <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.5;">
+                    @(evnt.Description.Length > 80 ? evnt.Description[..80] + "…" : evnt.Description)
+                </p>
+            }
+
+            <p style="color:var(--text-muted); font-size:0.85rem;">📍 @evnt.Location</p>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:0.75rem; border-top:1px solid var(--border);">
+                <span style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.15rem; color:var(--accent)">@evnt.Price AZN</span>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <a href="/Event/Details/@evnt.Id" class="btn-ghost" style="padding:0.4rem 0.9rem; font-size:0.82rem;">Detallar</a>
+                    @if (evnt.AvailableSeats > 0)
+                    {
+                        <a href="/Ticket/Buy/@evnt.Id" class="btn-accent" style="padding:0.4rem 0.9rem; font-size:0.82rem;">Bilet Al</a>
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a href="/Event/Edit/@evnt.Id" class="btn-ghost" style="padding:0.4rem 0.9rem; font-size:0.82rem; color:var(--accent); border-color:rgba(232,255,71,0.3);">Redaktə</a>
+                        <a href="/Event/Delete/@evnt.Id" class="btn-danger-soft" style="padding:0.4rem 0.9rem; font-size:0.82rem;">Sil</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

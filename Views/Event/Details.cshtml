@@ -1,0 +1,52 @@
+﻿@model OnlineTicketSales.Models.Event
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div style="max-width:620px; margin:0 auto;">
+    <a href="/Event" class="btn-ghost" style="margin-bottom:1.5rem; display:inline-block;">← Geri</a>
+
+    <div class="card-dark" style="padding:2rem;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem;">
+            <h1 style="font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; letter-spacing:-0.5px;">@Model.Title</h1>
+            @if (Model.AvailableSeats > 0)
+            {
+                <span class="badge-accent">@Model.AvailableSeats yer qaldı</span>
+            }
+            else
+            {
+                <span class="badge-danger">Sold Out</span>
+            }
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p style="color:var(--text-muted); line-height:1.7; margin-bottom:1.5rem;">@Model.Description</p>
+        }
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+            <div style="background:var(--surface2); border-radius:12px; padding:1rem;">
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.3rem; text-transform:uppercase; letter-spacing:0.5px;">Tarix</div>
+                <div style="font-weight:500;">@Model.Date.ToString("dd MMMM yyyy, HH:mm")</div>
+            </div>
+            <div style="background:var(--surface2); border-radius:12px; padding:1rem;">
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.3rem; text-transform:uppercase; letter-spacing:0.5px;">Yer</div>
+                <div style="font-weight:500;">@Model.Location</div>
+            </div>
+        </div>
+
+        <div style="background:rgba(232,255,71,0.06); border:1px solid rgba(232,255,71,0.2); border-radius:12px; padding:1.2rem; display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <span style="color:var(--text-muted); font-size:0.9rem;">Bilet qiyməti</span>
+            <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; color:var(--accent)">@Model.Price AZN</span>
+        </div>
+
+        @if (Model.AvailableSeats > 0)
+        {
+            <a href="/Ticket/Buy/@Model.Id" class="btn-accent" style="width:100%; text-align:center; padding:0.9rem;">Bilet Al →</a>
+        }
+        else
+        {
+            <div style="text-align:center; padding:0.9rem; background:var(--surface2); border-radius:10px; color:var(--text-muted);">Bu event üçün bilet qalmayıb</div>
+        }
+    </div>
+</div>

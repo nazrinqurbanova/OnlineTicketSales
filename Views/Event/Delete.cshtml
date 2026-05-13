@@ -1,0 +1,27 @@
+﻿@model OnlineTicketSales.Models.Event
+@{
+    ViewData["Title"] = "Event Sil";
+}
+
+<div style="max-width:500px; margin:0 auto;">
+    <div class="card-dark" style="padding:2rem; border-color:rgba(255,107,107,0.3);">
+        <h2 style="font-family:'Syne',sans-serif; font-weight:800; color:var(--accent2); margin-bottom:1.5rem;">Silmək istədiyinizə əminsiniz?</h2>
+
+        <div style="background:var(--surface2); border-radius:12px; padding:1.2rem; margin-bottom:1.5rem; display:flex; flex-direction:column; gap:0.6rem;">
+            <h3 style="font-weight:600;">@Model.Title</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem;">📅 @Model.Date.ToString("dd/MM/yyyy")</p>
+            <p style="color:var(--text-muted); font-size:0.88rem;">📍 @Model.Location</p>
+            <p style="color:var(--accent); font-family:'Syne',sans-serif; font-weight:700;">@Model.Price AZN</p>
+        </div>
+
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1.5rem;">Bu əməliyyat geri alına bilməz. Bu eventə aid bütün biletlər də silinəcək.</p>
+
+        <div style="display:flex; gap:0.75rem;">
+            <form asp-action="Delete" method="post" style="margin:0;">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn-danger-soft" style="padding:0.7rem 1.5rem;">Bəli, Sil</button>
+            </form>
+            <a href="/Event" class="btn-ghost">Xeyr, Geri</a>
+        </div>
+    </div>
+</div>

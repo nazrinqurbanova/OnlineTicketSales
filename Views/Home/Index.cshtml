@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Ana Səhifə";
+}
+
+<div style="padding: 5rem 0 4rem; text-align: center; position: relative;">
+    <div style="display:inline-block; background: rgba(232,255,71,0.08); border: 1px solid rgba(232,255,71,0.2); border-radius:20px; padding:0.35rem 1rem; font-size:0.82rem; color:var(--accent); margin-bottom:1.5rem; letter-spacing:0.5px;">
+        🎟 Azərbaycanın Bilet Platforması
+    </div>
+    <h1 style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:-2px; line-height:1.05; color:var(--text); margin-bottom:1.2rem;">
+        Sevdiyin Tədbirlərə<br><span style="color:var(--accent)">Bilet Al</span>
+    </h1>
+    <p style="font-size:1.05rem; color:var(--text-muted); max-width:480px; margin:0 auto 2.5rem;">
+        Konsertlər, seminarlar, festivallar — bütün tədbirlər bir yerdə.
+    </p>
+    <a href="/Event" class="btn-accent" style="font-size:1rem; padding:0.85rem 2.2rem;">
+        Eventlərə Bax →
+    </a>
+</div>
+
+@if (Model != null && ((IEnumerable<OnlineTicketSales.Models.Event>)Model).Any())
+{
+    <div style="margin-top: 3rem;">
+        <h2 style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.2rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:1.5rem;">Yaxın Tədbirlər</h2>
+        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:1.2rem;">
+            @foreach (var evnt in (IEnumerable<OnlineTicketSales.Models.Event>)Model)
+            {
+                <div class="card-dark" style="padding:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+                        <span style="font-size:0.78rem; color:var(--text-muted); background:var(--surface2); padding:0.25rem 0.7rem; border-radius:6px;">@evnt.Date.ToString("dd MMM")</span>
+                        @if (evnt.AvailableSeats > 0)
+                        {
+                            <span class="badge-accent">@evnt.AvailableSeats yer</span>
+                        }
+                        else
+                        {
+                            <span class="badge-danger">Sold Out</span>
+                        }
+                    </div>
+                    <h3 style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">@evnt.Title</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1.2rem;">📍 @evnt.Location</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; color:var(--accent)">@evnt.Price AZN</span>
+                        <a href="/Event/Details/@evnt.Id" class="btn-ghost" style="padding:0.4rem 1rem; font-size:0.82rem;">Detallar</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

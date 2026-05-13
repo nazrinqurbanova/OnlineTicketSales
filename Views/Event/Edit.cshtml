@@ -1,0 +1,47 @@
+﻿@model OnlineTicketSales.Models.Event
+@{
+    ViewData["Title"] = "Event Redaktə";
+}
+
+<div style="max-width:600px;">
+    <a href="/Event" class="btn-ghost" style="margin-bottom:1.5rem; display:inline-block;">← Geri</a>
+    <h1 class="page-title" style="margin-bottom:0.5rem;">Event Redaktə</h1>
+    <p class="page-subtitle" style="margin-bottom:2rem;">@Model.Title</p>
+
+    <div class="card-dark" style="padding:2rem;">
+        <form asp-action="Edit" method="post" style="display:flex; flex-direction:column; gap:1.2rem;">
+            <input type="hidden" asp-for="Id" />
+            <div>
+                <label class="form-label-dark">Başlıq</label>
+                <input asp-for="Title" class="form-dark" />
+                <span asp-validation-for="Title" style="color:var(--accent2); font-size:0.8rem;"></span>
+            </div>
+            <div>
+                <label class="form-label-dark">Təsvir</label>
+                <textarea asp-for="Description" class="form-dark"></textarea>
+            </div>
+            <div>
+                <label class="form-label-dark">Tarix</label>
+                <input asp-for="Date" type="datetime-local" class="form-dark" />
+            </div>
+            <div>
+                <label class="form-label-dark">Yer</label>
+                <input asp-for="Location" class="form-dark" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                <div>
+                    <label class="form-label-dark">Qiymət (AZN)</label>
+                    <input asp-for="Price" class="form-dark" />
+                </div>
+                <div>
+                    <label class="form-label-dark">Bilet sayı</label>
+                    <input asp-for="AvailableSeats" class="form-dark" />
+                </div>
+            </div>
+            <div style="display:flex; gap:0.75rem; margin-top:0.5rem;">
+                <button type="submit" class="btn-accent">Yadda Saxla</button>
+                <a href="/Event" class="btn-ghost">Ləğv et</a>
+            </div>
+        </form>
+    </div>
+</div>

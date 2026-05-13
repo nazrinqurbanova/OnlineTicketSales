@@ -1,0 +1,68 @@
+﻿@model IEnumerable<OnlineTicketSales.Models.Ticket>
+@{
+    ViewData["Title"] = "Mənim Biletlərim";
+}
+
+<div style="margin-bottom:2rem;">
+    <h1 class="page-title">Mənim Biletlərim</h1>
+    <p class="page-subtitle">@Model.Count() bilet tapıldı</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div style="text-align:center; padding:4rem 2rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);">
+        <div style="font-size:3rem; margin-bottom:1rem;">🎟️</div>
+        <h3 style="font-family:'Syne',sans-serif; margin-bottom:0.5rem;">Hələ biletiniz yoxdur</h3>
+        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Maraqlı tədbirlərə baxın və bilet alın</p>
+        <a href="/Event" class="btn-accent">Eventlərə Bax →</a>
+    </div>
+}
+else
+{
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:1.2rem;">
+        @foreach (var ticket in Model)
+        {
+            bool isActive = ticket.Event?.Date > DateTime.Now;
+            <div class="card-dark" style="padding:1.5rem; border-left:3px solid @(isActive ? "var(--accent)" : "var(--surface2)");">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                    <h3 style="font-family:'Syne',sans-serif; font-weight:700; font-size:1rem;">@ticket.Event?.Title</h3>
+                    @if (isActive)
+                    {
+                        <span class="badge-accent">Aktiv</span>
+                    }
+                    else
+                    {
+                        <span class="badge-muted">Keçmiş</span>
+                    }
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.2rem;">
+                    <div style="display:flex; gap:0.5rem; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+                        <span>📅</span><span>@ticket.Event?.Date.ToString("dd MMMM yyyy, HH:mm")</span>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+                        <span>📍</span><span>@ticket.Event?.Location</span>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+                        <span>🪑</span><span>Oturacaq <strong style="color:var(--text)">№@ticket.SeatNumber</strong></span>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-top:1rem; border-top:1px solid var(--border);">
+                    <div>
+                        <div style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; color:var(--accent)">@ticket.PricePaid AZN</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">@ticket.PurchaseDate.ToString("dd/MM/yyyy")</div>
+                    </div>
+                    @if (isActive)
+                    {
+                        <form asp-action="Cancel" method="post"
+                              onsubmit="return confirm('Bileti ləğv etmək istəyirsiniz?')" style="margin:0;">
+                            <input type="hidden" name="id" value="@ticket.Id" />
+                            <button type="submit" class="btn-danger-soft" style="padding:0.4rem 0.9rem; font-size:0.82rem;">Ləğv Et</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,40 @@
+﻿@model IEnumerable<OnlineTicketSales.Models.Ticket>
+@{
+    ViewData["Title"] = "Bütün Satışlar";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+    <div>
+        <h1 class="page-title">Bütün Satışlar</h1>
+        <p class="page-subtitle">@Model.Count() əməliyyat</p>
+    </div>
+    <a href="/Admin" class="btn-ghost">← Geri</a>
+</div>
+
+<div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;">
+    <table class="table-dark-custom">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>İstifadəçi</th>
+                <th>Event</th>
+                <th>Oturacaq</th>
+                <th>Ödəniş</th>
+                <th>Tarix</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model)
+            {
+                <tr>
+                    <td style="color:var(--text-muted); font-size:0.82rem;">@ticket.Id</td>
+                    <td style="font-size:0.85rem;">@ticket.User?.Email</td>
+                    <td style="font-weight:500;">@ticket.Event?.Title</td>
+                    <td><span class="badge-muted">№@ticket.SeatNumber</span></td>
+                    <td style="color:var(--accent); font-family:'Syne',sans-serif; font-weight:600;">@ticket.PricePaid AZN</td>
+                    <td style="color:var(--text-muted); font-size:0.82rem;">@ticket.PurchaseDate.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
